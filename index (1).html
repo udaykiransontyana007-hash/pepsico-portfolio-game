@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PepsiCo Portfolio Strategy Game</title>
+
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h1, h2 {
+      text-align: center;
+      color: #0033a0;
+    }
+
+    p {
+      line-height: 1.6;
+    }
+
+    .question {
+      margin: 30px 0;
+    }
+
+    .options button {
+      display: block;
+      width: 100%;
+      margin: 12px 0;
+      padding: 14px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      cursor: pointer;
+      background: #f9f9f9;
+      transition: 0.2s;
+    }
+
+    .options button:hover {
+      background: #0033a0;
+      color: #ffffff;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .result-card {
+      margin-top: 30px;
+      padding: 25px;
+      border-radius: 10px;
+      background: #eef3ff;
+    }
+
+    .brand {
+      font-weight: bold;
+      font-size: 18px;
+      margin-top: 10px;
+      color: #0033a0;
+    }
+
+    .restart-btn {
+      margin-top: 20px;
+      padding: 12px 20px;
+      font-size: 15px;
+      border-radius: 8px;
+      border: none;
+      background: #0033a0;
+      color: white;
+      cursor: pointer;
+    }
+
+    .restart-btn:hover {
+      background: #001f66;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: #666;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>PepsiCo Portfolio Strategy Game</h1>
+    <p style="text-align:center;">
+      A strategic decision game for professionals with 7+ years of experience
+    </p>
+
+    <div id="game">
+      <div class="question">
+        <h2>
+          Your market shows slowing growth in traditional snacks, while demand
+          for healthier and functional products is increasing. What is your
+          primary strategic response?
+        </h2>
+
+        <div class="options">
+          <button onclick="answer('health')">
+            Invest in healthier, low-calorie, and natural snack portfolios
+          </button>
+          <button onclick="answer('indulgence')">
+            Defend and maximize core salty-snack leadership
+          </button>
+          <button onclick="answer('beverage')">
+            Accelerate functional, zero-sugar, and performance beverages
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="result" class="hidden">
+      <h2>Your PepsiCo Portfolio Alignment</h2>
+      <div id="resultContent" class="result-card"></div>
+      <button class="restart-btn" onclick="restartGame()">Play Again</button>
+    </div>
+  </div>
+
+  <footer>
+    Open-access learning game | Designed for internal strategy discussions
+  </footer>
+
+  <script>
+    let score = { health: 0, indulgence: 0, beverage: 0 };
+
+    function answer(type) {
+      score[type]++;
+      showResult();
+    }
+
+    function showResult() {
+      document.getElementById("game").classList.add("hidden");
+      document.getElementById("result").classList.remove("hidden");
+
+      const maxType = Object.keys(score).reduce((a, b) =>
+        score[a] > score[b] ? a : b
+      );
+
+      const content = document.getElementById("resultContent");
+
+      if (maxType === "health") {
+        content.innerHTML = `
+          <div class="brand">Health & Wellness Portfolio</div>
+          <p>Focus on <b>Baked Lay's</b>, <b>Quaker</b>, <b>Simply</b>, and <b>SodaStream</b>.</p>
+          <p><b>Strategic Rationale:</b> Sustainable long-term growth driven by health-conscious consumers.</p>
+        `;
+      }
+
+      if (maxType === "indulgence") {
+        content.innerHTML = `
+          <div class="brand">Core Indulgent Snacks Portfolio</div>
+          <p>Focus on <b>Lay's</b>, <b>Doritos</b>, <b>Cheetos</b>, and <b>Tostitos</b>.</p>
+          <p><b>Strategic Rationale:</b> Leverage category leadership and brand loyalty.</p>
+        `;
+      }
+
+      if (maxType === "beverage") {
+        content.innerHTML = `
+          <div class="brand">Functional & Zero-Sugar Beverages</div>
+          <p>Focus on <b>Pepsi Zero</b>, <b>Gatorade</b>, <b>Bubly</b>, and <b>Rockstar</b>.</p>
+          <p><b>Strategic Rationale:</b> Occasion-based consumption and performance nutrition.</p>
+        `;
+      }
+    }
+
+    function restartGame() {
+      score = { health: 0, indulgence: 0, beverage: 0 };
+      document.getElementById("result").classList.add("hidden");
+      document.getElementById("game").classList.remove("hidden");
+    }
+  </script>
+
+</body>
+</html>
